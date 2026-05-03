@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>프리미엄 컬러 로또 추천</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Pretendard", "Montserrat", sans-serif;
+      background: #0f172a; /* Deep Dark Background */
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Monochrome Background Orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.2;
+      animation: float 20s infinite alternate ease-in-out;
+    }
+
+    .orb-1 { width: 400px; height: 400px; background: #ffffff; top: -100px; left: -100px; }
+    .orb-2 { width: 350px; height: 350px; background: #64748b; bottom: -50px; right: -50px; animation-delay: -5s; }
+    .orb-3 { width: 300px; height: 300px; background: #334155; top: 40%; right: 10%; animation-delay: -10s; }
+
+    @keyframes float {
+      from { transform: translate(0, 0); }
+      to { transform: translate(50px, 100px); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 40px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.4);
+      padding: 56px 40px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 10px 18px;
+      margin-bottom: 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      font-family: "Black Han Sans", sans-serif;
+      font-size: clamp(34px, 6vw, 56px);
+      line-height: 1.1;
+      color: #ffffff;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+      font-weight: 400;
+    }
+
+    .description {
+      font-size: 18px;
+      color: #94a3b8;
+      margin-bottom: 40px;
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    button {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      padding: 20px 48px;
+      border-radius: 24px;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: "Montserrat", sans-serif;
+      font-size: 19px;
+      font-weight: 900;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    button:hover {
+      transform: translateY(-4px) scale(1.02);
+      background: #f1f5f9;
+      box-shadow: 0 24px 48px rgba(255, 255, 255, 0.1);
+    }
+
+    .result-area {
+      margin-top: 48px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .set-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 32px;
+      padding: 28px;
+      text-align: left;
+      animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .set-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #64748b;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 1px;
+    }
+
+    .set-title::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      background: #ffffff;
+      border-radius: 2px;
+    }
+
+    .numbers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .ball {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px; /* Squircle style ball for MZ look */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .ball:hover {
+      transform: translateY(-5px);
+      border-color: #ffffff;
+      color: #0f172a;
+      background: #ffffff;
+    }
+
+    /* Grayscale Gradations for Numbers */
+    .ball-lv1 { background: linear-gradient(145deg, #ffffff, #e2e8f0); color: #0f172a; }
+    .ball-lv2 { background: linear-gradient(145deg, #cbd5e1, #94a3b8); color: #0f172a; }
+    .ball-lv3 { background: linear-gradient(145deg, #64748b, #475569); }
+    .ball-lv4 { background: linear-gradient(145deg, #334155, #1e293b); }
+    .ball-lv5 { background: linear-gradient(145deg, #1e293b, #020617); border-color: rgba(255,255,255,0.3); }
+
+    .empty {
+      margin-top: 40px;
+      color: #475569;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .notice {
+      margin-top: 32px;
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 48px 24px;
+        border-radius: 32px;
+      }
+
+      h1 { font-size: 30px; }
+      .description { font-size: 16px; }
+      button { width: 100%; padding: 18px; }
+      .ball { width: 46px; height: 46px; font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <main class="container">
+    <div class="badge">✨ PREMIUM LOTTO ✨</div>
+    <h1>로또 추천</h1>
+    <p class="description">
+      절제된 화이트와 블랙의 세련된 조합!<br />
+      버튼을 눌러 나만의 번호를 확인해보세요.
+    </p>
+
+    <button type="button" id="recommendButton">행운의 번호 생성하기</button>
+
+    <section class="result-area" id="resultArea">
+      <p class="empty">아직 생성된 번호가 없습니다.</p>
+    </section>
+
+    <p class="notice">
+      본 서비스는 단순 참고용이며, 실제 당첨 확률과는 무관합니다.
+    </p>
+  </main>
+
+  <script>
+    const button = document.getElementById("recommendButton");
+    const resultArea = document.getElementById("resultArea");
+
+    function getBallClass(number) {
+      if (number <= 10) return "ball-lv1";
+      if (number <= 20) return "ball-lv2";
+      if (number <= 30) return "ball-lv3";
+      if (number <= 40) return "ball-lv4";
+      return "ball-lv5";
+    }
+
+    function createLottoSet() {
+      const numbers = [];
+      while (numbers.length < 6) {
+        const randomNumber = Math.floor(Math.random() * 45) + 1;
+        if (!numbers.includes(randomNumber)) {
+          numbers.push(randomNumber);
+        }
+      }
+      return numbers.sort((a, b) => a - b);
+    }
+
+    function renderLottoSets() {
+      resultArea.innerHTML = "";
+
+      for (let i = 1; i <= 3; i++) {
+        const lottoSet = createLottoSet();
+        const card = document.createElement("article");
+        card.className = "set-card";
+        card.style.animationDelay = `${i * 0.1}s`;
+
+        const ballsHtml = lottoSet
+          .map(num => `<div class="ball ${getBallClass(num)}">${num}</div>`)
+          .join("");
+
+        card.innerHTML = `
+          <div class="set-title">LUCKY SET ${i}</div>
+          <div class="numbers">${ballsHtml}</div>
+        `;
+
+        resultArea.appendChild(card);
+      }
+    }
+
+    button.addEventListener("click", renderLottoSets);
+  </script>
+</body>
+</html>
